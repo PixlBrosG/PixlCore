@@ -4,19 +4,19 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class Config
 {
-    private final JavaPlugin plugin;
+	private final JavaPlugin plugin;
 
-    // Configs
-    public String discordInvite;
+	// Configs
+	public String discordInvite;
 
-    public Config(JavaPlugin plugin)
-    {
-        this.plugin = plugin;
-    }
+	public Config(JavaPlugin plugin)
+	{
+		this.plugin = plugin;
+	}
 
-    public void load()
-    {
-        plugin.reloadConfig();
-        discordInvite = plugin.getConfig().getString("discord", "defaultInvite");
-    }
+	public void load()
+	{
+		plugin.reloadConfig();
+		discordInvite = plugin.getConfig().getString("discord", "defaultInvite");
+	}
 }

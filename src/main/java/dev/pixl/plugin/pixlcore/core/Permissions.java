@@ -2,17 +2,23 @@ package dev.pixl.plugin.pixlcore.core;
 
 public final class Permissions
 {
-    private static final String ROOT = "pixlcore";
+	private static final String ROOT = "pixlcore";
 
-    private static String of(String suffix)
-    {
-        return ROOT + "." + suffix;
-    }
+	private static String of(String suffix)
+	{
+		return ROOT + "." + suffix;
+	}
 
-    // Top-level perms
-    public static final String ADMIN = of("admin");
+	// Top-level perms
+	public static final String ADMIN = of("admin");
 
-    public static final String DISCORD = of("discord");
+	public static final String DISCORD = of("discord");
 
-    private Permissions() {}
+	public static final class Rename
+	{
+		public static final String ROOT = of("rename");
+		public static final String FORMATTED = of("rename.formatted");
+	}
+
+	private Permissions() {}
 }
