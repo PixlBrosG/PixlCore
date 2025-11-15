@@ -1,0 +1,4 @@
+name: PixlCore
+version: '${version}'
+main: dev.pixl.plugin.pixlcore.core.EntryPoint
+api-version: '1.21'
