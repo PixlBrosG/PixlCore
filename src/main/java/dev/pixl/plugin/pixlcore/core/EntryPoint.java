@@ -2,6 +2,7 @@ package dev.pixl.plugin.pixlcore.core;
 
 import dev.pixl.plugin.pixlcore.commands.DiscordCommand;
 import dev.pixl.plugin.pixlcore.commands.RenameCommand;
+import dev.pixl.plugin.pixlcore.commands.RulesCommand;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -30,6 +31,7 @@ public final class EntryPoint extends JavaPlugin {
 
 					new DiscordCommand().register(registrar);
 					new RenameCommand().register(registrar);
+					new RulesCommand().register(registrar);
 				}
 		);
 	}

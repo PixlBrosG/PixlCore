@@ -13,6 +13,7 @@ public final class Permissions
 	public static final String ADMIN = of("admin");
 
 	public static final String DISCORD = of("discord");
+	public static final String RULES = of("rules");
 
 	public static final class Rename
 	{
