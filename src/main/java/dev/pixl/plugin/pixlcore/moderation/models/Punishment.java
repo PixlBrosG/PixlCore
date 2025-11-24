@@ -15,6 +15,13 @@ public record Punishment(
 	boolean silent
 )
 {
+	public static Punishment create(PunishmentType type, UUID target, String actor,
+							 String reason, long createdAt, long expiresAt, boolean silent)
+	{
+		return new Punishment(UUID.randomUUID(), type, target, actor,
+			reason, createdAt, expiresAt, silent);
+	}
+
 	public void serialize(ConfigurationSection section)
 	{
 		section.set("id", id.toString());

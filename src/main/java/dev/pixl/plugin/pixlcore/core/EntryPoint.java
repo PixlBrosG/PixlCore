@@ -3,6 +3,9 @@ package dev.pixl.plugin.pixlcore.core;
 import dev.pixl.plugin.pixlcore.commands.DiscordCommand;
 import dev.pixl.plugin.pixlcore.commands.RenameCommand;
 import dev.pixl.plugin.pixlcore.commands.RulesCommand;
+import dev.pixl.plugin.pixlcore.moderation.listeners.ChatMuteListener;
+import dev.pixl.plugin.pixlcore.persistence.StorageProvider;
+import dev.pixl.plugin.pixlcore.persistence.YamlStorageProvider;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -13,6 +16,7 @@ public final class EntryPoint extends JavaPlugin {
 	private static EntryPoint instance;
 
 	public Config config;
+	private StorageProvider storage;
 
 	@Override
 	public void onEnable()
@@ -34,11 +38,19 @@ public final class EntryPoint extends JavaPlugin {
 					new RulesCommand().register(registrar);
 				}
 		);
+
+		// TODO: Add more providers
+		storage = new YamlStorageProvider(getDataFolder());
+		storage.initialize();
+
+		// Register event listeners
+		getServer().getPluginManager().registerEvents(new ChatMuteListener(), this);
 	}
 
 	@Override
-	public void onDisable() {
-		// Plugin shutdown logic
+	public void onDisable()
+	{
+		storage.shutdown();
 	}
 
 	public void loadConfig()

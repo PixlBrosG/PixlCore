@@ -11,6 +11,7 @@ public final class Permissions
 
 	// Top-level perms
 	public static final String ADMIN = of("admin");
+	public static final String STAFF = of("staff");
 
 	public static final String DISCORD = of("discord");
 	public static final String RULES = of("rules");
