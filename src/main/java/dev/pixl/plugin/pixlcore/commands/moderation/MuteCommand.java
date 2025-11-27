@@ -4,12 +4,14 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.pixl.plugin.pixlcore.core.Permissions;
+import dev.pixl.plugin.pixlcore.messages.Messages;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import dev.pixl.plugin.pixlcore.utils.TimeParser;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -45,7 +47,7 @@ public class MuteCommand
 
 		long durationSeconds = TimeParser.parse(durationStr);
 		if (durationSeconds == -2) {
-			sender.sendMessage("§cInvalid duration.");
+			sender.sendMessage(Messages.INVALID_DURATION);
 			return 0;
 		}
 
@@ -57,7 +59,7 @@ public class MuteCommand
 			false
 		);
 
-		sender.sendMessage("§aMuted §e" + target.getName() + "§a.");
+		sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Muted <yellow>" + target.getName() + "<green>."));
 		return 1;
 	}
 }

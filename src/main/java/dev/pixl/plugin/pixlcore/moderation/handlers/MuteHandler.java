@@ -1,10 +1,13 @@
 package dev.pixl.plugin.pixlcore.moderation.handlers;
 
 import dev.pixl.plugin.pixlcore.core.Permissions;
+import dev.pixl.plugin.pixlcore.messages.Messages;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import dev.pixl.plugin.pixlcore.moderation.models.Punishment;
 import dev.pixl.plugin.pixlcore.moderation.models.PunishmentType;
 import dev.pixl.plugin.pixlcore.utils.TimeUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -93,33 +96,40 @@ public class MuteHandler
 		Player player = Bukkit.getPlayer(target);
 
 		String timeLeft = (p.expiresAt() == -1)
-			? "§cPermanent"
-			: "§e" + TimeUtils.formatDuration(p.expiresAt() - System.currentTimeMillis());
+			? "<red>Permanent"
+			: "<yellow>" + TimeUtils.formatDuration(p.expiresAt() - System.currentTimeMillis());
 
-		if (player != null) {
-			player.sendMessage("§cYou have been muted!");
-			player.sendMessage("§7Reason: §f" + p.reason());
-			player.sendMessage("§7Duration: §f" + timeLeft);
+		if (player != null)
+		{
+			Component message = MiniMessage.miniMessage().deserialize(
+				"<red>You have been muted!\\n"
+				+ "<gray>Reason: <white>" + p.reason()
+				+ "<gray>Duration: <white>" + timeLeft
+			);
+			player.sendMessage(message);
 		}
 
 		if (!p.silent())
-			Bukkit.broadcast("§e" + player.getName() + " §chas been muted.", Permissions.STAFF);
+		{
+			Component message = MiniMessage.miniMessage().deserialize("<yellow>" + getName(target) + " <red>has been muted.");
+			Bukkit.broadcast(message, Permissions.STAFF);
+		}
 	}
 
 	private void notifyUnmuted(UUID target, String actor)
 	{
 		Player player = Bukkit.getPlayer(target);
 		if (player != null)
-			player.sendMessage("§aYou have been unmuted.");
+			player.sendMessage(Messages.UNMUTED);
 
-		Bukkit.broadcast("§e" + getName(target) + " §ais no longer muted.", Permissions.STAFF);
+		Bukkit.broadcast(MiniMessage.miniMessage().deserialize( "<yellow>" + getName(target) + " <green>is no longer muted."), Permissions.STAFF);
 	}
 
 	private void notifyExpire(UUID target)
 	{
 		Player player = Bukkit.getPlayer(target);
 		if (player != null)
-			player.sendMessage("§aYour mute has expired.");
+			player.sendMessage(Messages.MUTE_EXPIRED);
 	}
 
 	private String getName(UUID uuid)

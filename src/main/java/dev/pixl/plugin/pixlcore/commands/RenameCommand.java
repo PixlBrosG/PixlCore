@@ -3,6 +3,7 @@ package dev.pixl.plugin.pixlcore.commands;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import dev.pixl.plugin.pixlcore.core.Permissions;
+import dev.pixl.plugin.pixlcore.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -17,14 +18,14 @@ import java.util.Collections;
 
 public class RenameCommand
 {
-	public void register(Commands commands)
+	public static void register(Commands commands)
 	{
 		commands.register(
 				Commands.literal("rename")
 						.requires(src -> src.getSender().hasPermission(Permissions.Rename.ROOT))
 						.then(
 								Commands.argument("name", StringArgumentType.greedyString())
-										.executes(this::executeRename)
+										.executes(RenameCommand::executeRename)
 						)
 						.build(),
 				"Rename the item in your hand",
@@ -33,14 +34,14 @@ public class RenameCommand
 
 	}
 
-	private int executeRename(CommandContext<CommandSourceStack> ctx)
+	private static int executeRename(CommandContext<CommandSourceStack> ctx)
 	{
 		Player player = (Player) ctx.getSource().getSender();
 		ItemStack item = player.getInventory().getItemInMainHand();
 
-		if (item == null || item.getType().isAir())
+		if (item.getType().isAir())
 		{
-			player.sendMessage(Component.text("You're not holding anything."));
+			player.sendMessage(Messages.NO_HELD_ITEM);
 			return 0;
 		}
 
@@ -67,10 +68,10 @@ public class RenameCommand
 		}
 
 		ItemMeta meta = item.getItemMeta();
-		meta.displayName(name);
+		meta.customName(name);
 		item.setItemMeta(meta);
 
-		player.sendMessage(Component.text("Renamed!"));
+		player.sendMessage(Messages.ITEM_RENAMED);
 		return 1;
 	}
 

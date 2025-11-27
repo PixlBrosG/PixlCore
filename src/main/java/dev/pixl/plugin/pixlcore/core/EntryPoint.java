@@ -34,12 +34,13 @@ public final class EntryPoint extends JavaPlugin {
 				event -> {
 					Commands registrar = event.registrar();
 
-					new DiscordCommand().register(registrar);
-					new RenameCommand().register(registrar);
-					new RulesCommand().register(registrar);
+					// General
+					DiscordCommand.register(registrar);
+					RenameCommand.register(registrar);
+					RulesCommand.register(registrar);
 
 					// Moderation
-					new MuteCommand().register(registrar);
+					MuteCommand.register(registrar);
 				}
 		);
 

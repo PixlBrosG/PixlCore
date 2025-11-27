@@ -3,6 +3,7 @@ package dev.pixl.plugin.pixlcore.commands;
 import com.mojang.brigadier.context.CommandContext;
 import dev.pixl.plugin.pixlcore.core.EntryPoint;
 import dev.pixl.plugin.pixlcore.core.Permissions;
+import dev.pixl.plugin.pixlcore.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
@@ -13,26 +14,25 @@ import java.util.List;
 
 public class RulesCommand
 {
-	public void register(Commands commands)
+	public static void register(Commands commands)
 	{
 		commands.register(
 			Commands.literal("rules")
 				.requires(src -> src.getSender().hasPermission(Permissions.RULES))
-				.executes(ctx -> executeRules(ctx))
+				.executes(RulesCommand::executeRules)
 				.build(),
 			"Server rules",
 			Collections.emptyList()
 		);
 	}
 
-	private int executeRules(CommandContext<CommandSourceStack> ctx)
+	private static int executeRules(CommandContext<CommandSourceStack> ctx)
 	{
 		List<String> rulesList = EntryPoint.get().config.rules;
 
 		if (rulesList.isEmpty())
 		{
-			Component msg = MiniMessage.miniMessage().deserialize("<red>There are currently no defined rules on this server");
-			ctx.getSource().getSender().sendMessage(msg);
+			ctx.getSource().getSender().sendMessage(Messages.NO_RULES);
 			return 1;
 		}
 

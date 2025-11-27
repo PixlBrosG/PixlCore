@@ -9,7 +9,8 @@ public class Config
 	private final JavaPlugin plugin;
 
 	// Configs
-	public String discordInvite;
+	public String discordInviteId;
+	public String discordInviteUrl;
 	public List<String> rules;
 
 	public Config(JavaPlugin plugin)
@@ -21,7 +22,8 @@ public class Config
 	{
 		plugin.reloadConfig();
 
-		discordInvite = plugin.getConfig().getString("discord", "defaultInvite");
+		discordInviteId = plugin.getConfig().getString("discord", "defaultInvite");
+		discordInviteUrl = "https://discord.gg/" + discordInviteId;
 		rules = plugin.getConfig().getStringList("rules");
 	}
 }
