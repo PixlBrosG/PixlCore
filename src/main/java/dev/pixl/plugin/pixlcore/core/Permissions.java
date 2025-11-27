@@ -13,6 +13,13 @@ public final class Permissions
 	public static final String ADMIN = of("admin");
 	public static final String STAFF = of("staff");
 
+	public static final class Moderation
+	{
+		public static final String ROOT = of("moderation");
+		public static final String MUTE = of("moderation.mute");
+		public static final String UNMUTE = of("moderation.unmute");
+	}
+
 	public static final String DISCORD = of("discord");
 	public static final String RULES = of("rules");
 

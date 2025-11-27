@@ -3,6 +3,7 @@ package dev.pixl.plugin.pixlcore.core;
 import dev.pixl.plugin.pixlcore.commands.DiscordCommand;
 import dev.pixl.plugin.pixlcore.commands.RenameCommand;
 import dev.pixl.plugin.pixlcore.commands.RulesCommand;
+import dev.pixl.plugin.pixlcore.commands.moderation.MuteCommand;
 import dev.pixl.plugin.pixlcore.moderation.listeners.ChatMuteListener;
 import dev.pixl.plugin.pixlcore.persistence.StorageProvider;
 import dev.pixl.plugin.pixlcore.persistence.YamlStorageProvider;
@@ -36,6 +37,9 @@ public final class EntryPoint extends JavaPlugin {
 					new DiscordCommand().register(registrar);
 					new RenameCommand().register(registrar);
 					new RulesCommand().register(registrar);
+
+					// Moderation
+					new MuteCommand().register(registrar);
 				}
 		);
 
