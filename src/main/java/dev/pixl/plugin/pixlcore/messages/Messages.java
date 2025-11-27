@@ -7,7 +7,8 @@ public final class Messages
 {
 	private static final MiniMessage mm = MiniMessage.miniMessage();
 
-	public static final Component UNMUTED = mm.deserialize("<green>You have been unmuted.");
+	public static final Component MUTED = mm.deserialize("<red>You have been muted!");
+	public static final Component UNMUTED = mm.deserialize("<green>You have been unmuted!");
 	public static final Component MUTE_EXPIRED = mm.deserialize("<green>Your mute has expired.");
 	public static final Component YOU_ARE_MUTED = mm.deserialize("<red>You are muted.");
 

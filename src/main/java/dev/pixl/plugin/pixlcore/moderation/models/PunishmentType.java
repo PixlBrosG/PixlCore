@@ -4,6 +4,5 @@ public enum PunishmentType
 {
 	MUTE,
 	BAN,
-	WARN,
-	NOTE
+	WARN
 }

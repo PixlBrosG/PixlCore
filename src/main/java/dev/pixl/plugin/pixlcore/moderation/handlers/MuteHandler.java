@@ -3,10 +3,11 @@ package dev.pixl.plugin.pixlcore.moderation.handlers;
 import dev.pixl.plugin.pixlcore.core.Permissions;
 import dev.pixl.plugin.pixlcore.messages.Messages;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
+import dev.pixl.plugin.pixlcore.moderation.models.MutePunishment;
 import dev.pixl.plugin.pixlcore.moderation.models.Punishment;
-import dev.pixl.plugin.pixlcore.moderation.models.PunishmentType;
 import dev.pixl.plugin.pixlcore.utils.TimeUtils;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -40,8 +41,7 @@ public class MuteHandler
 		if (activeMutes.containsKey(target))
 			unmute(target, "override");
 
-		Punishment p = Punishment.create(
-			PunishmentType.MUTE,
+		Punishment p = MutePunishment.create(
 			target,
 			actor,
 			reason,
@@ -101,11 +101,14 @@ public class MuteHandler
 
 		if (player != null)
 		{
-			Component message = MiniMessage.miniMessage().deserialize(
-				"<red>You have been muted!\\n"
-				+ "<gray>Reason: <white>" + p.reason()
-				+ "<gray>Duration: <white>" + timeLeft
-			);
+			Component message = Messages.MUTED
+				.append(Component.newline())
+				.append(Component.text("Reason: ", NamedTextColor.GRAY))
+				.append(Component.text(p.reason(), NamedTextColor.WHITE))
+				.append(Component.newline())
+				.append(Component.text("Duration: ", NamedTextColor.GRAY))
+				.append(Component.text(timeLeft, NamedTextColor.WHITE));
+
 			player.sendMessage(message);
 		}
 

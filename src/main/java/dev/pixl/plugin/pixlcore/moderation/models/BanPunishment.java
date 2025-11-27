@@ -1,0 +1,49 @@
+package dev.pixl.plugin.pixlcore.moderation.models;
+
+import org.bukkit.configuration.ConfigurationSection;
+
+import java.util.UUID;
+
+public record BanPunishment(
+	UUID id,
+	UUID target,
+	String actor,
+	String reason,
+	long createdAt,
+	long expiresAt,
+	boolean silent
+) implements Punishment
+{
+	@Override
+	public PunishmentType type()
+	{
+		return PunishmentType.BAN;
+	}
+
+	public static BanPunishment create(
+		UUID target,
+		String actor,
+		String reason,
+		long createdAt,
+		long expiresAt,
+		boolean silent
+	)
+	{
+		return new BanPunishment(
+			UUID.randomUUID(), target, actor, reason, createdAt, expiresAt, silent
+		);
+	}
+
+	@Override
+	public void serialize(ConfigurationSection section)
+	{
+		section.set("id", id.toString());
+		section.set("type", "BAN");
+		section.set("target", target.toString());
+		section.set("actor", actor);
+		section.set("reason", reason);
+		section.set("created", createdAt);
+		section.set("expires", expiresAt);
+		section.set("silent", silent);
+	}
+}

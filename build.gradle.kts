@@ -12,6 +12,9 @@ repositories {
 
 dependencies {
 	compileOnly("io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT")
+
+	compileOnly("org.projectlombok:lombok:1.18.42")
+	annotationProcessor("org.projectlombok:lombok:1.18.42")
 }
 
 java {
