@@ -2,13 +2,12 @@ package dev.pixl.plugin.pixlcore.moderation.handlers;
 
 import dev.pixl.plugin.pixlcore.core.Permissions;
 import dev.pixl.plugin.pixlcore.messages.Messages;
+import dev.pixl.plugin.pixlcore.messages.Txt;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import dev.pixl.plugin.pixlcore.moderation.models.MutePunishment;
 import dev.pixl.plugin.pixlcore.moderation.models.Punishment;
 import dev.pixl.plugin.pixlcore.utils.TimeUtils;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -95,26 +94,27 @@ public class MuteHandler
 	{
 		Player player = Bukkit.getPlayer(target);
 
-		String timeLeft = (p.expiresAt() == -1)
-			? "<red>Permanent"
-			: "<yellow>" + TimeUtils.formatDuration(p.expiresAt() - System.currentTimeMillis());
+		Component timeLeft = (p.expiresAt() == -1)
+			? Txt.red("Permanent")
+			: Txt.white(TimeUtils.formatDuration(p.expiresAt() - System.currentTimeMillis()));
 
 		if (player != null)
 		{
 			Component message = Messages.MUTED
-				.append(Component.newline())
-				.append(Component.text("Reason: ", NamedTextColor.GRAY))
-				.append(Component.text(p.reason(), NamedTextColor.WHITE))
-				.append(Component.newline())
-				.append(Component.text("Duration: ", NamedTextColor.GRAY))
-				.append(Component.text(timeLeft, NamedTextColor.WHITE));
+					.appendNewline()
+					.append(Txt.gray("Reason: "))
+					.append(Txt.white(p.reason()))
+					.appendNewline()
+					.append(Txt.gray("Duration: "))
+					.append(timeLeft);
 
 			player.sendMessage(message);
 		}
 
 		if (!p.silent())
 		{
-			Component message = MiniMessage.miniMessage().deserialize("<yellow>" + getName(target) + " <red>has been muted.");
+			Component message = Txt.yellow(getName(target))
+					.append(Txt.red(" has been muted."));
 			Bukkit.broadcast(message, Permissions.STAFF);
 		}
 	}
@@ -125,7 +125,9 @@ public class MuteHandler
 		if (player != null)
 			player.sendMessage(Messages.UNMUTED);
 
-		Bukkit.broadcast(MiniMessage.miniMessage().deserialize( "<yellow>" + getName(target) + " <green>is no longer muted."), Permissions.STAFF);
+		Component message = Txt.yellow(getName(target))
+				.append(Txt.green(" is no longer muted."));
+		Bukkit.broadcast(message, Permissions.STAFF);
 	}
 
 	private void notifyExpire(UUID target)

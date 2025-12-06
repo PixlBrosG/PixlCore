@@ -4,10 +4,12 @@ import com.mojang.brigadier.context.CommandContext;
 import dev.pixl.plugin.pixlcore.core.EntryPoint;
 import dev.pixl.plugin.pixlcore.core.Permissions;
 import dev.pixl.plugin.pixlcore.messages.Messages;
+import dev.pixl.plugin.pixlcore.messages.Txt;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 
 import java.util.Collections;
 import java.util.List;
@@ -28,7 +30,7 @@ public class RulesCommand
 
 	private static int executeRules(CommandContext<CommandSourceStack> ctx)
 	{
-		List<String> rulesList = EntryPoint.get().config.rules;
+		List<String> rulesList = EntryPoint.get().config.getRules();
 
 		if (rulesList.isEmpty())
 		{
@@ -36,19 +38,16 @@ public class RulesCommand
 			return 1;
 		}
 
-		MiniMessage mm = MiniMessage.miniMessage();
-
 		// Start with the header
-		Component rules = mm.deserialize("<gold><bold>Server Rules:</bold></gold>")
-			.append(Component.newline());
+		Component rules = Component.text("Server Rules:", NamedTextColor.GOLD, TextDecoration.BOLD)
+			.appendNewline();
 
 		// Add each rule with numbering and color
 		for (int i = 0; i < rulesList.size(); i++)
 		{
-			String line = "<gray>" + (i + 1) + ". " + rulesList.get(i);
-			rules = rules.append(mm.deserialize(line));
-			if (i < rulesList.size() - 1)
-				rules = rules.append(Component.newline());
+			if (i != 0) rules = rules.appendNewline();
+			String line = (i + 1) + ". " + rulesList.get(i);
+			rules = rules.append(Txt.gray(line));
 		}
 
 		ctx.getSource().getSender().sendMessage(rules);

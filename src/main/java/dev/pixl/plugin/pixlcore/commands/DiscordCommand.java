@@ -27,7 +27,7 @@ public class DiscordCommand
 
 	private static int executeDiscord(CommandContext<CommandSourceStack> ctx)
 	{
-		Component msg = Messages.DISCORD.clickEvent(ClickEvent.openUrl(EntryPoint.get().config.discordInviteUrl));
+		Component msg = Messages.DISCORD.clickEvent(ClickEvent.openUrl(EntryPoint.get().config.getDiscordInviteUrl()));
 		ctx.getSource().getSender().sendMessage(msg);
 		return 1;
 	}

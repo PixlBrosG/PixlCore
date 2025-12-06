@@ -3,12 +3,12 @@ package dev.pixl.plugin.pixlcore.commands.moderation;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.pixl.plugin.pixlcore.core.Permissions;
+import dev.pixl.plugin.pixlcore.messages.Txt;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -38,7 +38,7 @@ public class UnmuteCommand
 
 		ModerationService.get().mutes().unmute(target.getUniqueId(), sender.getName());
 
-		sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Unmuted <yellow>" + target.getName() + "<green>."));
+		sender.sendMessage(Txt.green("Unmuted ").append(Txt.yellow(target.getName())).append(Txt.green( ".")));
 		return 1;
 	}
 }

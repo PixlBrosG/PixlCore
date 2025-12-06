@@ -1,17 +1,31 @@
 package dev.pixl.plugin.pixlcore.core;
 
+import dev.pixl.plugin.pixlcore.utils.CommandUtils;
+import lombok.Getter;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public class Config
 {
 	private final JavaPlugin plugin;
 
 	// Configs
-	public String discordInviteId;
-	public String discordInviteUrl;
-	public List<String> rules;
+	@Getter
+	private String discordInviteId;
+
+	@Getter
+	private String discordInviteUrl;
+
+	@Getter
+	private List<String> rules = List.of();
+
+	@Getter
+	private final Set<String> blockedMutedCommands = new HashSet<>();
 
 	public Config(JavaPlugin plugin)
 	{
@@ -22,8 +36,16 @@ public class Config
 	{
 		plugin.reloadConfig();
 
-		discordInviteId = plugin.getConfig().getString("discord", "defaultInvite");
+		FileConfiguration config = plugin.getConfig();
+
+		discordInviteId = config.getString("discord", "defaultInvite");
 		discordInviteUrl = "https://discord.gg/" + discordInviteId;
-		rules = plugin.getConfig().getStringList("rules");
+		rules = config.getStringList("rules");
+
+		// Load blocked commands when muted
+		blockedMutedCommands.clear();
+		List<String> list = config.getStringList("blocked-commands-when-muted");
+		for (String cmd : list)
+			blockedMutedCommands.add(CommandUtils.extractBaseCommand(cmd));
 	}
 }

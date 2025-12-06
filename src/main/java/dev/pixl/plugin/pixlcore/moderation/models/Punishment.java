@@ -1,6 +1,8 @@
 package dev.pixl.plugin.pixlcore.moderation.models;
 
+import lombok.NonNull;
 import org.bukkit.configuration.ConfigurationSection;
+
 import java.util.UUID;
 
 public sealed interface Punishment
@@ -19,37 +21,45 @@ public sealed interface Punishment
 
 	void serialize(ConfigurationSection section);
 
-	static Punishment deserialize(ConfigurationSection section)
+	static Punishment deserialize(@NonNull ConfigurationSection section)
 	{
+		// TODO: Create exception for invalid entry
 		PunishmentType type = PunishmentType.valueOf(section.getString("type"));
+		UUID id = UUID.fromString(section.getString("id", "0"));
+		UUID target = UUID.fromString(section.getString("target", "0"));
+		String actor = section.getString("actor", "");
+		String reason = section.getString("reason", "");
+		long created = section.getLong("created");
+		long expires = section.getLong("expires");
+		boolean silent = section.getBoolean("silent");
 
 		return switch (type)
 		{
 			case MUTE -> new MutePunishment(
-				UUID.fromString(section.getString("id")),
-				UUID.fromString(section.getString("target")),
-				section.getString("actor"),
-				section.getString("reason"),
-				section.getLong("created"),
-				section.getLong("expires"),
-				section.getBoolean("silent")
+				id,
+				target,
+				actor,
+				reason,
+				created,
+				expires,
+				silent
 			);
 			case BAN -> new BanPunishment(
-				UUID.fromString(section.getString("id")),
-				UUID.fromString(section.getString("target")),
-				section.getString("actor"),
-				section.getString("reason"),
-				section.getLong("created"),
-				section.getLong("expires"),
-				section.getBoolean("silent")
+				id,
+				target,
+				actor,
+				reason,
+				created,
+				expires,
+				silent
 			);
 			case WARN -> new WarnPunishment(
-				UUID.fromString(section.getString("id")),
-				UUID.fromString(section.getString("target")),
-				section.getString("actor"),
-				section.getString("reason"),
-				section.getLong("created"),
-				section.getBoolean("silent")
+				id,
+				target,
+				actor,
+				reason,
+				created,
+				silent
 			);
 		};
 	}

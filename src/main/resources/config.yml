@@ -3,3 +3,7 @@ discord: 4XQu9Gsxuz
 rules:
     - Be kind to other players
     - No excessive swearing
+
+blocked-commands-when-muted:
+    - say
+    - me
