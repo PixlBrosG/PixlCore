@@ -7,7 +7,6 @@ import dev.pixl.plugin.pixlcore.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
 
 import java.util.Collections;
 
@@ -27,7 +26,7 @@ public class DiscordCommand
 
 	private static int executeDiscord(CommandContext<CommandSourceStack> ctx)
 	{
-		Component msg = Messages.DISCORD.clickEvent(ClickEvent.openUrl(EntryPoint.get().config.getDiscordInviteUrl()));
+		Component msg = Messages.DISCORD.build(EntryPoint.get().config.getDiscordInviteUrl());
 		ctx.getSource().getSender().sendMessage(msg);
 		return 1;
 	}

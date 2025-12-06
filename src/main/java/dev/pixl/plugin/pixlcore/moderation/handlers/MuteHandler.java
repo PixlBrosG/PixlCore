@@ -2,12 +2,9 @@ package dev.pixl.plugin.pixlcore.moderation.handlers;
 
 import dev.pixl.plugin.pixlcore.core.Permissions;
 import dev.pixl.plugin.pixlcore.messages.Messages;
-import dev.pixl.plugin.pixlcore.messages.Txt;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import dev.pixl.plugin.pixlcore.moderation.models.MutePunishment;
 import dev.pixl.plugin.pixlcore.moderation.models.Punishment;
-import dev.pixl.plugin.pixlcore.utils.TimeUtils;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -93,30 +90,11 @@ public class MuteHandler
 	private void notifyMuted(UUID target, Punishment p)
 	{
 		Player player = Bukkit.getPlayer(target);
-
-		Component timeLeft = (p.expiresAt() == -1)
-			? Txt.red("Permanent")
-			: Txt.white(TimeUtils.formatDuration(p.expiresAt() - System.currentTimeMillis()));
-
 		if (player != null)
-		{
-			Component message = Messages.MUTED
-					.appendNewline()
-					.append(Txt.gray("Reason: "))
-					.append(Txt.white(p.reason()))
-					.appendNewline()
-					.append(Txt.gray("Duration: "))
-					.append(timeLeft);
-
-			player.sendMessage(message);
-		}
+			player.sendMessage(Messages.YOU_HAVE_BEEN_MUTED.build(p.reason(), p.expiresAt()));
 
 		if (!p.silent())
-		{
-			Component message = Txt.yellow(getName(target))
-					.append(Txt.red(" has been muted."));
-			Bukkit.broadcast(message, Permissions.STAFF);
-		}
+			Bukkit.broadcast(Messages.PLAYER_MUTED.build(getName(target)), Permissions.STAFF);
 	}
 
 	private void notifyUnmuted(UUID target, String actor)
@@ -125,9 +103,7 @@ public class MuteHandler
 		if (player != null)
 			player.sendMessage(Messages.UNMUTED);
 
-		Component message = Txt.yellow(getName(target))
-				.append(Txt.green(" is no longer muted."));
-		Bukkit.broadcast(message, Permissions.STAFF);
+		Bukkit.broadcast(Messages.PLAYER_NO_LONGER_MUTED.build(getName(target)), Permissions.STAFF);
 	}
 
 	private void notifyExpire(UUID target)

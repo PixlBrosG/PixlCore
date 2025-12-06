@@ -28,7 +28,7 @@ public class ChatMuteListener implements Listener
 		if (p == null) return;
 
 		e.setCancelled(true);
-		sendMutedMessage(e.getPlayer(), p);
+		e.getPlayer().sendMessage(Messages.YOU_ARE_MUTED.build(p.reason(), p.expiresAt()));
 	}
 
 	@EventHandler(ignoreCancelled = true)
@@ -44,25 +44,8 @@ public class ChatMuteListener implements Listener
 		if (EntryPoint.get().config.getBlockedMutedCommands().contains(cmd))
 		{
 			e.setCancelled(true);
-			sendMutedMessage(e.getPlayer(), p);
+			e.getPlayer().sendMessage(Messages.YOU_ARE_MUTED.build(p.reason(), p.expiresAt()));
 		}
-	}
-
-	private void sendMutedMessage(@NonNull Player player, @NonNull Punishment punishment)
-	{
-		// TODO: make it e.g. "You are permanently muted for ..." or "You are temporarily muted for ...\nExpires in: ..."
-
-		Component durationComponent = Messages.DURATION_PERMANENT;
-		if (punishment.expiresAt() != -1)
-		{
-			String duration = TimeUtils.formatUntil(punishment.expiresAt());
-			durationComponent = Txt.gray("Expires in: ").append(Txt.white(duration));
-		}
-
-		player.sendMessage(Messages.YOU_ARE_MUTED.appendNewline()
-			.append(Txt.gray("Reason: ")).append(Txt.white(punishment.reason()))
-			.appendNewline().append(durationComponent));
-
 	}
 
 }

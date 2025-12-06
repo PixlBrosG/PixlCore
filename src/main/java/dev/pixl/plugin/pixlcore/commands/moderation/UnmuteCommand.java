@@ -3,7 +3,7 @@ package dev.pixl.plugin.pixlcore.commands.moderation;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.pixl.plugin.pixlcore.core.Permissions;
-import dev.pixl.plugin.pixlcore.messages.Txt;
+import dev.pixl.plugin.pixlcore.messages.Messages;
 import dev.pixl.plugin.pixlcore.moderation.ModerationService;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -38,7 +38,7 @@ public class UnmuteCommand
 
 		ModerationService.get().mutes().unmute(target.getUniqueId(), sender.getName());
 
-		sender.sendMessage(Txt.green("Unmuted ").append(Txt.yellow(target.getName())).append(Txt.green( ".")));
+		sender.sendMessage(Messages.UNMUTED_PLAYER.build(target.getName()));
 		return 1;
 	}
 }
